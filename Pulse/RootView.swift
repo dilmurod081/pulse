@@ -76,6 +76,29 @@ struct RootView: View {
     }
 
     var body: some View {
+        TabView {
+            Tab("Talk", systemImage: "waveform.circle.fill") {
+                NavigationStack {
+                    AssistantView(
+                        parser: parser,
+                        interpreter: interpreter,
+                        baseCurrency: ledger.baseCurrency,
+                        entries: { ledger.entries },
+                        onCommit: { ledger.add($0) }
+                    )
+                    .navigationTitle("Pulse")
+                    .navigationBarTitleDisplayMode(.inline)
+                }
+            }
+
+            Tab("History", systemImage: "list.bullet") {
+                feed
+            }
+        }
+        .task { await model.warmUp() }
+    }
+
+    private var feed: some View {
         NavigationStack {
             SpendingFeed(
                 entries: ledger.entries,
@@ -101,9 +124,6 @@ struct RootView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
             }
-            // Load the weights while the user is reading their feed, so the wait never lands on
-            // someone mid-sentence waiting for a parse.
-            .task { await model.warmUp() }
         }
     }
 

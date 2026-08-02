@@ -49,6 +49,8 @@ public struct ExpenseParser: Sendable {
     }
 
     private let lexicon: MergedLexicon
+    /// Exposed for the question parser, which needs the same vocabulary.
+    var mergedLexicon: MergedLexicon { lexicon }
     private let configuration: Configuration
     private let normalizer = TextNormalizer()
     private let amountParser: AmountParser
@@ -400,6 +402,17 @@ public struct ExpenseParser: Sendable {
             }
         }
         return indices
+    }
+
+    /// The category named in a piece of text, if any. Used by the question parser.
+    func category(in normalized: TextNormalizer.Normalized) -> TransactionCategory? {
+        for form in normalized.matchForms {
+            let tokens = TextNormalizer.tokenize(form)
+            if let hit = categories.matches(tokens, stems: UzbekMorphology.stems(of:)).first {
+                return hit.value
+            }
+        }
+        return nil
     }
 
     /// The match closest to `anchor`, or the first if there is no anchor.
