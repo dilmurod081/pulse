@@ -84,17 +84,12 @@ struct RootView: View {
             )
             .navigationTitle("Pulse")
             .safeAreaInset(edge: .top) { todayBanner }
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        isAdding = true
-                    } label: {
-                        Label("Add", systemImage: "plus")
-                    }
-                }
-            }
+            // The way in is a large button at the bottom of the screen, where a thumb already is —
+            // not a small glyph in a toolbar corner. Talking is the fastest way to log a spend, so
+            // the microphone is the thing the eye should find without looking for it.
+            .safeAreaInset(edge: .bottom) { speakBar }
             .sheet(isPresented: $isAdding) {
-                QuickAddView(
+                SpeakToLogView(
                     parser: parser,
                     baseCurrency: ledger.baseCurrency,
                     interpreter: interpreter,
@@ -103,13 +98,35 @@ struct RootView: View {
                     ledger.add(entry)
                     isAdding = false
                 }
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
             }
             // Load the weights while the user is reading their feed, so the wait never lands on
             // someone mid-sentence waiting for a parse.
             .task { await model.warmUp() }
         }
+    }
+
+    /// The primary action, sitting across the bottom of the feed.
+    private var speakBar: some View {
+        Button {
+            isAdding = true
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "mic.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                Text("Say what you spent")
+                    .font(.headline)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 17)
+            .background(Pulse.Palette.accent, in: .capsule)
+            .foregroundStyle(.white)
+            .shadow(color: Pulse.Palette.accent.opacity(0.35), radius: 14, y: 6)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, Pulse.Layout.screenPadding)
+        .padding(.bottom, 10)
     }
 
     /// Today's spending, always visible.
