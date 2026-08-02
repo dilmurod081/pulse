@@ -48,6 +48,18 @@ jobs:
       - name: Validate lexicons and corpora
         run: python3 ml/scripts/validate_data.py
 
+      # The Swift package carries its own copy of the lexicons because SPM cannot reference resources
+      # outside a target directory. If the two drift, the app parses differently from what the model
+      # was trained on — silently, and in a way no test would otherwise catch.
+      - name: Lexicon copies are in sync
+        run: |
+          ml/scripts/sync_lexicon.sh
+          if ! git diff --quiet -- Packages/PulseKit/Sources/PulseParse/Resources; then
+            echo "::error::Bundled lexicons are stale. Run ml/scripts/sync_lexicon.sh and commit."
+            git diff --stat -- Packages/PulseKit/Sources/PulseParse/Resources
+            exit 1
+          fi
+
   app:
     name: Build iOS app
     runs-on: macos-latest

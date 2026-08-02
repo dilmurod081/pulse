@@ -499,3 +499,28 @@ extension Lexicon {
         return MergedLexicon(lexicons: lexicons)
     }
 }
+
+// MARK: - Bundled lexicons
+
+extension Lexicon {
+
+    /// The lexicons shipped inside the app.
+    ///
+    /// Loaded once and cached: parsing happens on every keystroke, and re-reading four JSON files per
+    /// character would be absurd. Returns an empty lexicon rather than crashing if the resources are
+    /// somehow missing — a parser that recognises nothing still lets the user type an amount by hand,
+    /// which is infinitely better than an app that will not launch.
+    public static let bundled: MergedLexicon = {
+        guard let urls = Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) else {
+            return MergedLexicon(lexicons: [])
+        }
+        let lexicons = urls
+            .filter { $0.lastPathComponent != "merged.json" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+            .compactMap { url -> Lexicon? in
+                guard let data = try? Data(contentsOf: url) else { return nil }
+                return try? load(from: data)
+            }
+        return MergedLexicon(lexicons: lexicons)
+    }()
+}

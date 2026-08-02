@@ -29,6 +29,10 @@ let package = Package(
         .target(
             name: "PulseParse",
             dependencies: ["PulseCore"],
+            // The lexicons are copied from ml/data/lexicon by ml/scripts/sync_lexicon.sh. That
+            // directory stays the source of truth — SPM simply cannot reference resources outside
+            // its own target, and the app needs them at runtime.
+            resources: [.process("Resources")],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
 

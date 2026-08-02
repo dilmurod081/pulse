@@ -1,0 +1,2006 @@
+{
+  "language": "en",
+  "scripts": [
+    "latin"
+  ],
+  "notes": "English as typed/spoken into a phone by a fluent non-native Uzbek user, plus standard native phrasings. Register: imperative app-command, lowercase, no punctuation, abbreviations, speech-to-text artifacts. The single most important non-native item is 'outcome' meaning 'expense/outgoing' (mirror of 'income').",
+  "magnitude_words": [
+    {
+      "surface": "k",
+      "multiplier": 1000,
+      "notes": "suffix, no space: 50k. Also written with a space: 50 k. Most common magnitude token in this corpus."
+    },
+    {
+      "surface": "K",
+      "multiplier": 1000,
+      "notes": "uppercase variant, 50K"
+    },
+    {
+      "surface": "thousand",
+      "multiplier": 1000,
+      "notes": "spelled out, usually after a number word: twelve thousand"
+    },
+    {
+      "surface": "grand",
+      "multiplier": 1000,
+      "notes": "Native slang, '1 grand'. RARE for this user, and dangerous: a Tashkent price quoted in grands is almost always a mis-transcription. Prefer 'mln'/'k'."
+    },
+    {
+      "surface": "m",
+      "multiplier": 1000000,
+      "notes": "ambiguous single letter, '3m'. Never treat as metres in this domain."
+    },
+    {
+      "surface": "mn",
+      "multiplier": 1000000,
+      "notes": "'1 mn', very common typed abbreviation for million among UZ users"
+    },
+    {
+      "surface": "mln",
+      "multiplier": 1000000,
+      "notes": "'3 mln', abbreviation copied from Russian/Uzbek usage"
+    },
+    {
+      "surface": "mil",
+      "multiplier": 1000000,
+      "notes": "'2 mil'"
+    },
+    {
+      "surface": "million",
+      "multiplier": 1000000,
+      "notes": "spelled out; UZS amounts are routinely in millions"
+    },
+    {
+      "surface": "millon",
+      "multiplier": 1000000,
+      "notes": "common misspelling"
+    },
+    {
+      "surface": "milion",
+      "multiplier": 1000000,
+      "notes": "common misspelling"
+    },
+    {
+      "surface": "bn",
+      "multiplier": 1000000000,
+      "notes": "rare, almost never a real personal expense; treat as suspicious"
+    },
+    {
+      "surface": "billion",
+      "multiplier": 1000000000,
+      "notes": "rare in personal finance, likely a joke or an error"
+    },
+    {
+      "surface": "half a million",
+      "multiplier": 500000,
+      "notes": "fixed phrase, resolves to 500000 with no separate number token"
+    },
+    {
+      "surface": "one and half",
+      "multiplier": 1.5,
+      "notes": "non-native form of 'one and a half'; combines with a magnitude word: 'one and half million' = 1500000"
+    },
+    {
+      "surface": "and half",
+      "multiplier": 0.5,
+      "notes": "additive fragment: 'two and half million' = 2500000"
+    }
+  ],
+  "number_words": [
+    {
+      "surface": "zero",
+      "value": 0
+    },
+    {
+      "surface": "one",
+      "value": 1
+    },
+    {
+      "surface": "two",
+      "value": 2
+    },
+    {
+      "surface": "three",
+      "value": 3
+    },
+    {
+      "surface": "four",
+      "value": 4
+    },
+    {
+      "surface": "five",
+      "value": 5
+    },
+    {
+      "surface": "six",
+      "value": 6
+    },
+    {
+      "surface": "seven",
+      "value": 7
+    },
+    {
+      "surface": "eight",
+      "value": 8
+    },
+    {
+      "surface": "nine",
+      "value": 9
+    },
+    {
+      "surface": "ten",
+      "value": 10
+    },
+    {
+      "surface": "eleven",
+      "value": 11
+    },
+    {
+      "surface": "twelve",
+      "value": 12
+    },
+    {
+      "surface": "thirteen",
+      "value": 13
+    },
+    {
+      "surface": "fourteen",
+      "value": 14
+    },
+    {
+      "surface": "fifteen",
+      "value": 15
+    },
+    {
+      "surface": "sixteen",
+      "value": 16
+    },
+    {
+      "surface": "seventeen",
+      "value": 17
+    },
+    {
+      "surface": "eighteen",
+      "value": 18
+    },
+    {
+      "surface": "nineteen",
+      "value": 19
+    },
+    {
+      "surface": "twenty",
+      "value": 20
+    },
+    {
+      "surface": "thirty",
+      "value": 30
+    },
+    {
+      "surface": "forty",
+      "value": 40
+    },
+    {
+      "surface": "fourty",
+      "value": 40
+    },
+    {
+      "surface": "fifty",
+      "value": 50
+    },
+    {
+      "surface": "sixty",
+      "value": 60
+    },
+    {
+      "surface": "seventy",
+      "value": 70
+    },
+    {
+      "surface": "eighty",
+      "value": 80
+    },
+    {
+      "surface": "ninety",
+      "value": 90
+    },
+    {
+      "surface": "hundred",
+      "value": 100
+    },
+    {
+      "surface": "a hundred",
+      "value": 100
+    },
+    {
+      "surface": "couple",
+      "value": 2,
+      "notes": "'couple of dollars' - quantity, usually NOT the price"
+    },
+    {
+      "surface": "few",
+      "value": 3,
+      "notes": "vague quantity, should lower confidence rather than set an amount"
+    },
+    {
+      "surface": "half",
+      "value": 0.5
+    }
+  ],
+  "currency_words": [
+    {
+      "surface": "so'm",
+      "iso": "UZS",
+      "notes": "canonical Uzbek spelling with apostrophe"
+    },
+    {
+      "surface": "so‘m",
+      "iso": "UZS",
+      "notes": "same word with the U+2018 turned comma; must normalise"
+    },
+    {
+      "surface": "som",
+      "iso": null,
+      "notes": "AMBIGUOUS - the apostrophe-less Uzbek so'm OR the Kyrgyz som. No default: resolve only from a place word (bishkek, osh, kyrgyzstan -> KGS), otherwise leave currency null and lower confidence."
+    },
+    {
+      "surface": "soum",
+      "iso": "UZS",
+      "notes": "most common English transliteration"
+    },
+    {
+      "surface": "sum",
+      "iso": "UZS",
+      "notes": "DANGEROUS: also the English noun 'sum'. Only treat as currency directly after a number."
+    },
+    {
+      "surface": "sums",
+      "iso": "UZS",
+      "notes": "pluralised by English speakers"
+    },
+    {
+      "surface": "sumz",
+      "iso": "UZS",
+      "notes": "sloppy typing"
+    },
+    {
+      "surface": "uzs",
+      "iso": "UZS"
+    },
+    {
+      "surface": "dollar",
+      "iso": "USD"
+    },
+    {
+      "surface": "dollars",
+      "iso": "USD"
+    },
+    {
+      "surface": "dolar",
+      "iso": "USD",
+      "notes": "common misspelling"
+    },
+    {
+      "surface": "$",
+      "iso": "USD",
+      "notes": "may prefix the number: $12.50"
+    },
+    {
+      "surface": "usd",
+      "iso": "USD",
+      "notes": "appears both before and after the number: 'usd 45' and '45 usd'"
+    },
+    {
+      "surface": "buck",
+      "iso": "USD"
+    },
+    {
+      "surface": "bucks",
+      "iso": "USD",
+      "notes": "native slang, very common"
+    },
+    {
+      "surface": "greens",
+      "iso": "USD",
+      "notes": "calque of ko'k / зелёные, occasionally used"
+    },
+    {
+      "surface": "cent",
+      "iso": "USD",
+      "notes": "minor unit; '2 dollars 50 cents' = 2.5"
+    },
+    {
+      "surface": "cents",
+      "iso": "USD"
+    },
+    {
+      "surface": "euro",
+      "iso": "EUR"
+    },
+    {
+      "surface": "euros",
+      "iso": "EUR"
+    },
+    {
+      "surface": "eur",
+      "iso": "EUR"
+    },
+    {
+      "surface": "€",
+      "iso": "EUR"
+    },
+    {
+      "surface": "pound",
+      "iso": "GBP"
+    },
+    {
+      "surface": "pounds",
+      "iso": "GBP",
+      "notes": "DANGEROUS: also a weight unit. Currency only when the utterance is not about food quantity."
+    },
+    {
+      "surface": "gbp",
+      "iso": "GBP"
+    },
+    {
+      "surface": "£",
+      "iso": "GBP"
+    },
+    {
+      "surface": "ruble",
+      "iso": "RUB"
+    },
+    {
+      "surface": "rubles",
+      "iso": "RUB"
+    },
+    {
+      "surface": "rub",
+      "iso": "RUB"
+    },
+    {
+      "surface": "tenge",
+      "iso": "KZT"
+    },
+    {
+      "surface": "kzt",
+      "iso": "KZT"
+    },
+    {
+      "surface": "som kyrgyz",
+      "iso": "KGS",
+      "notes": "disambiguated form; bare 'som' defaults to UZS for this user"
+    },
+    {
+      "surface": "kgs",
+      "iso": "KGS"
+    },
+    {
+      "surface": "somoni",
+      "iso": "TJS"
+    },
+    {
+      "surface": "tjs",
+      "iso": "TJS"
+    },
+    {
+      "surface": "lira",
+      "iso": "TRY"
+    },
+    {
+      "surface": "liras",
+      "iso": "TRY"
+    },
+    {
+      "surface": "try",
+      "iso": "TRY",
+      "notes": "DANGEROUS: also the English verb 'try'. Only as a currency directly adjacent to a number."
+    },
+    {
+      "surface": "dirham",
+      "iso": "AED"
+    },
+    {
+      "surface": "dirhams",
+      "iso": "AED"
+    },
+    {
+      "surface": "aed",
+      "iso": "AED"
+    },
+    {
+      "surface": "soʻm",
+      "iso": "UZS",
+      "notes": "U+02BB, the official Uzbek Latin letter"
+    },
+    {
+      "surface": "so’m",
+      "iso": "UZS",
+      "notes": "U+2019, what iOS autocorrect emits"
+    },
+    {
+      "surface": "so`m",
+      "iso": "UZS",
+      "notes": "backtick"
+    },
+    {
+      "surface": "baks",
+      "iso": "USD",
+      "notes": "the local slang, appears even in English-frame utterances"
+    }
+  ],
+  "expense_markers": [
+    {
+      "surface": "outcome",
+      "notes": "KEY non-native usage: means expense/outgoing, mirror of 'income'. 'add outcome 12 dollars' = expense. But 'the outcome was good' is the ordinary English noun and is NOT a transaction - only treat as an expense marker in command position or immediately before an amount."
+    },
+    {
+      "surface": "expense",
+      "notes": "'add expense 50k'"
+    },
+    {
+      "surface": "expanse",
+      "notes": "very common misspelling of expense"
+    },
+    {
+      "surface": "expence",
+      "notes": "misspelling"
+    },
+    {
+      "surface": "spent",
+      "notes": "past tense, the most frequent natural marker"
+    },
+    {
+      "surface": "spend",
+      "notes": "used as past tense by non-native speakers: 'i spend 20k today'. Also future: 'will spend' = NOT a completed transaction."
+    },
+    {
+      "surface": "spended",
+      "notes": "non-native overregularised past tense"
+    },
+    {
+      "surface": "paid",
+      "notes": "'paid 250k for internet'"
+    },
+    {
+      "surface": "pay",
+      "notes": "'i need to pay' is future/intent, not a transaction"
+    },
+    {
+      "surface": "payed",
+      "notes": "misspelling of paid"
+    },
+    {
+      "surface": "bought",
+      "notes": "implies a purchased object which usually carries the category"
+    },
+    {
+      "surface": "buy",
+      "notes": "'i buy bread 8k' non-native present-for-past"
+    },
+    {
+      "surface": "gave",
+      "notes": "'gave 200k to mom' - transfer to a person, usually family or gifts"
+    },
+    {
+      "surface": "sent",
+      "notes": "'sent 1 mn to mom'"
+    },
+    {
+      "surface": "log",
+      "notes": "app command verb: 'log 20 dollars taxi'"
+    },
+    {
+      "surface": "add",
+      "notes": "app command verb, neutral - direction comes from the following word"
+    },
+    {
+      "surface": "note",
+      "notes": "'note 30k lunch'"
+    },
+    {
+      "surface": "record",
+      "notes": "app command verb"
+    },
+    {
+      "surface": "minus",
+      "notes": "'minus 50k' - direction marker with no verb"
+    },
+    {
+      "surface": "-",
+      "notes": "leading hyphen used as an outgoing marker: '-50k taxi'"
+    },
+    {
+      "surface": "cost",
+      "notes": "'it cost me 45k'"
+    },
+    {
+      "surface": "charged",
+      "notes": "'they charged me 15k'"
+    },
+    {
+      "surface": "took",
+      "notes": "'the taxi took 30k' - the subject is the service, not the user"
+    },
+    {
+      "surface": "dropped",
+      "notes": "slang: 'dropped 200 bucks on shoes'"
+    },
+    {
+      "surface": "blew",
+      "notes": "slang: 'blew 500k on nothing'"
+    },
+    {
+      "surface": "topped up",
+      "notes": "phone/card balance top-up, usually communication"
+    },
+    {
+      "surface": "withdrew",
+      "notes": "cash withdrawal, often fees rather than a real expense"
+    }
+  ],
+  "income_markers": [
+    {
+      "surface": "income",
+      "notes": "'add income 500 dollars salary'"
+    },
+    {
+      "surface": "incom",
+      "notes": "misspelling"
+    },
+    {
+      "surface": "got paid",
+      "notes": "the single most natural salary phrasing"
+    },
+    {
+      "surface": "get paid",
+      "notes": "non-native present-for-past"
+    },
+    {
+      "surface": "received",
+      "notes": "formal, used by non-native speakers a lot"
+    },
+    {
+      "surface": "recieved",
+      "notes": "extremely common misspelling"
+    },
+    {
+      "surface": "salary",
+      "notes": "both a marker and the category id 'salary'"
+    },
+    {
+      "surface": "salery",
+      "notes": "misspelling"
+    },
+    {
+      "surface": "maosh",
+      "notes": "Uzbek word for salary that leaks into English sentences"
+    },
+    {
+      "surface": "earned",
+      "notes": "'earned 800 dollars from the client'"
+    },
+    {
+      "surface": "earn",
+      "notes": "'i earn 12 million a month' is a STANDING FACT, not a transaction event"
+    },
+    {
+      "surface": "came",
+      "notes": "'salary came 12 million' - non-native, verb after the noun"
+    },
+    {
+      "surface": "came in",
+      "notes": "'2 million came in today'"
+    },
+    {
+      "surface": "sold",
+      "notes": "'sold my old phone 1.5 million' - income, usually other_income or business"
+    },
+    {
+      "surface": "refund",
+      "notes": "money back, category refund"
+    },
+    {
+      "surface": "refunded",
+      "notes": ""
+    },
+    {
+      "surface": "cashback",
+      "notes": "very common with Uzbek bank cards, category refund"
+    },
+    {
+      "surface": "got back",
+      "notes": "'got 200k back' - refund"
+    },
+    {
+      "surface": "bonus",
+      "notes": "usually salary unless said to be a gift"
+    },
+    {
+      "surface": "plus",
+      "notes": "'plus 300k' - incoming direction marker with no verb"
+    },
+    {
+      "surface": "+",
+      "notes": "leading plus used as an incoming marker: '+2mn salary'"
+    },
+    {
+      "surface": "transferred me",
+      "notes": "'dad transferred me 500k'"
+    },
+    {
+      "surface": "sent me",
+      "notes": "'mommy sent me 500 dollars' - gift_received"
+    }
+  ],
+  "category_keywords": [
+    {
+      "category": "groceries",
+      "keywords": [
+        "groceries",
+        "grocery",
+        "bread",
+        "non",
+        "milk",
+        "eggs",
+        "meat",
+        "vegetables",
+        "fruits",
+        "bozor",
+        "bazaar",
+        "market",
+        "supermarket",
+        "food shopping",
+        "produkti",
+        "rice",
+        "oil",
+        "sugar",
+        "watermelon"
+      ]
+    },
+    {
+      "category": "dining",
+      "keywords": [
+        "lunch",
+        "launch",
+        "dinner",
+        "breakfast",
+        "restaurant",
+        "osh",
+        "plov",
+        "somsa",
+        "lagman",
+        "shashlik",
+        "kebab",
+        "burger",
+        "pizza",
+        "fast food",
+        "takeaway",
+        "delivery",
+        "ate",
+        "eating out",
+        "bill",
+        "tip",
+        "choyxona",
+        "chaykhana",
+        "lavash"
+      ]
+    },
+    {
+      "category": "cafe_coffee",
+      "keywords": [
+        "coffee",
+        "cofee",
+        "kofe",
+        "latte",
+        "cappuccino",
+        "americano",
+        "espresso",
+        "tea",
+        "cafe",
+        "coffee shop",
+        "raf",
+        "matcha",
+        "bubble tea"
+      ]
+    },
+    {
+      "category": "transport",
+      "keywords": [
+        "taxi",
+        "taksi",
+        "uber",
+        "yandex",
+        "bolt",
+        "bus",
+        "avtobus",
+        "metro",
+        "subway",
+        "train",
+        "poyezd",
+        "marshrutka",
+        "parking",
+        "car wash",
+        "tires",
+        "tyres",
+        "repair shop",
+        "ride",
+        "fare",
+        "toll"
+      ]
+    },
+    {
+      "category": "fuel",
+      "keywords": [
+        "gas",
+        "petrol",
+        "benzin",
+        "diesel",
+        "fuel",
+        "methane",
+        "propane",
+        "gas station",
+        "filled the tank",
+        "azs"
+      ]
+    },
+    {
+      "category": "rent",
+      "keywords": [
+        "rent",
+        "arenda",
+        "kvartira",
+        "apartment rent",
+        "landlord",
+        "flat rent",
+        "rent deposit",
+        "office rent"
+      ]
+    },
+    {
+      "category": "utilities",
+      "keywords": [
+        "electricity",
+        "svet",
+        "water bill",
+        "gas bill",
+        "kommunalka",
+        "utilities",
+        "heating",
+        "garbage",
+        "trash",
+        "hoa",
+        "electricity bill",
+        "heating bill",
+        "garbage fee",
+        "hoa fee",
+        "intercom"
+      ]
+    },
+    {
+      "category": "health",
+      "keywords": [
+        "pharmacy",
+        "apteka",
+        "dorixona",
+        "medicine",
+        "doctor",
+        "shifokor",
+        "dentist",
+        "clinic",
+        "hospital",
+        "analiz",
+        "blood test",
+        "vitamins",
+        "pills",
+        "gym",
+        "fitness",
+        "massage",
+        "therapy",
+        "insurance health"
+      ]
+    },
+    {
+      "category": "education",
+      "keywords": [
+        "course",
+        "kurs",
+        "school",
+        "maktab",
+        "university",
+        "tuition",
+        "books",
+        "book",
+        "notebook",
+        "tutor",
+        "repetitor",
+        "ielts",
+        "exam fee",
+        "udemy",
+        "lessons"
+      ]
+    },
+    {
+      "category": "clothing",
+      "keywords": [
+        "shoes",
+        "shirt",
+        "tshirt",
+        "jeans",
+        "jacket",
+        "dress",
+        "kiyim",
+        "socks",
+        "sneakers",
+        "zara",
+        "clothes",
+        "coat",
+        "hijab",
+        "suit"
+      ]
+    },
+    {
+      "category": "entertainment",
+      "keywords": [
+        "cinema",
+        "kino",
+        "movie",
+        "film",
+        "concert",
+        "game",
+        "playstation",
+        "steam",
+        "bowling",
+        "billiard",
+        "park",
+        "attraction",
+        "tickets",
+        "club",
+        "karaoke",
+        "concert tickets",
+        "theatre",
+        "theater"
+      ]
+    },
+    {
+      "category": "gifts",
+      "keywords": [
+        "gift",
+        "present",
+        "sovga",
+        "flowers",
+        "birthday",
+        "toy wedding gift",
+        "chocolate for",
+        "souvenir",
+        "wedding gift",
+        "gift for",
+        "toy",
+        "gap",
+        "present for"
+      ]
+    },
+    {
+      "category": "travel",
+      "keywords": [
+        "flight",
+        "ticket to",
+        "aviabilet",
+        "hotel",
+        "hostel",
+        "airbnb",
+        "visa fee",
+        "trip",
+        "tour",
+        "luggage",
+        "booking",
+        "nights"
+      ]
+    },
+    {
+      "category": "communication",
+      "keywords": [
+        "internet",
+        "wifi",
+        "mobile",
+        "phone balance",
+        "top up",
+        "topped up",
+        "beeline",
+        "ucell",
+        "uzmobile",
+        "mobiuz",
+        "sim",
+        "tariff",
+        "minutes",
+        "home internet",
+        "internet bill",
+        "mobile balance"
+      ]
+    },
+    {
+      "category": "subscriptions",
+      "keywords": [
+        "netflix",
+        "spotify",
+        "youtube premium",
+        "icloud",
+        "chatgpt",
+        "subscription",
+        "podpiska",
+        "apple music",
+        "cloud storage",
+        "vpn",
+        "obuna"
+      ]
+    },
+    {
+      "category": "family",
+      "keywords": [
+        "mom",
+        "mama",
+        "mommy",
+        "dad",
+        "father",
+        "brother",
+        "sister",
+        "uka",
+        "opa",
+        "aka",
+        "wife",
+        "husband",
+        "kids",
+        "children",
+        "pocket money",
+        "for the family",
+        "parents",
+        "sent to my parents",
+        "for my son",
+        "for my daughter"
+      ]
+    },
+    {
+      "category": "household",
+      "keywords": [
+        "soap",
+        "washing powder",
+        "detergent",
+        "cleaning",
+        "towel",
+        "dishes",
+        "furniture",
+        "fridge",
+        "tv",
+        "kettle",
+        "lamp",
+        "repair home",
+        "remont",
+        "dry cleaning",
+        "laundry",
+        "hardware"
+      ]
+    },
+    {
+      "category": "beauty",
+      "keywords": [
+        "haircut",
+        "barber",
+        "salon",
+        "sartaroshxona",
+        "manicure",
+        "pedicure",
+        "cosmetics",
+        "makeup",
+        "perfume",
+        "skincare",
+        "nails",
+        "spa"
+      ]
+    },
+    {
+      "category": "pets",
+      "keywords": [
+        "cat food",
+        "dog food",
+        "vet",
+        "veterinar",
+        "litter",
+        "pet shop",
+        "collar",
+        "kitten",
+        "puppy",
+        "vaccination for",
+        "pet food"
+      ]
+    },
+    {
+      "category": "charity",
+      "keywords": [
+        "charity",
+        "sadaqa",
+        "sadaqah",
+        "xayriya",
+        "donation",
+        "donate",
+        "mosque",
+        "masjid",
+        "zakat",
+        "helped a beggar",
+        "fundraiser",
+        "donated"
+      ]
+    },
+    {
+      "category": "fees",
+      "keywords": [
+        "commission",
+        "komissiya",
+        "bank fee",
+        "service fee",
+        "transfer fee",
+        "atm fee",
+        "penalty",
+        "fine",
+        "shtraf",
+        "late fee",
+        "payme",
+        "click fee",
+        "conversion fee"
+      ]
+    },
+    {
+      "category": "other",
+      "keywords": [
+        "other",
+        "misc",
+        "stuff",
+        "things",
+        "dont know",
+        "unknown",
+        "savings",
+        "transfer",
+        "macbook",
+        "laptop",
+        "electronics",
+        "phone",
+        "headphones",
+        "naushnik",
+        "tablet",
+        "charger",
+        "phone case",
+        "screen repair",
+        "exchange",
+        "loan",
+        "instalment"
+      ]
+    },
+    {
+      "category": "salary",
+      "keywords": [
+        "salary",
+        "salery",
+        "maosh",
+        "got paid",
+        "payday",
+        "wage",
+        "advance",
+        "avans",
+        "bonus",
+        "13th salary"
+      ]
+    },
+    {
+      "category": "freelance",
+      "keywords": [
+        "freelance",
+        "upwork",
+        "fiverr",
+        "client paid",
+        "gig",
+        "side project",
+        "contract work",
+        "part time job"
+      ]
+    },
+    {
+      "category": "business",
+      "keywords": [
+        "business",
+        "shop revenue",
+        "sales",
+        "profit",
+        "biznes",
+        "store income",
+        "customers paid",
+        "shop made",
+        "revenue",
+        "my business made"
+      ]
+    },
+    {
+      "category": "gift_received",
+      "keywords": [
+        "gift from",
+        "sent me",
+        "grandma gave",
+        "wedding money",
+        "to'y money",
+        "eid money",
+        "hayit",
+        "present from"
+      ]
+    },
+    {
+      "category": "refund",
+      "keywords": [
+        "refund",
+        "refunded",
+        "cashback",
+        "keshbek",
+        "got back",
+        "returned the",
+        "money back",
+        "reimbursed",
+        "compensation"
+      ]
+    },
+    {
+      "category": "investment",
+      "keywords": [
+        "dividend",
+        "interest",
+        "deposit interest",
+        "stocks",
+        "crypto profit",
+        "rent income",
+        "foiz",
+        "dividends"
+      ]
+    },
+    {
+      "category": "other_income",
+      "keywords": [
+        "sold",
+        "found money",
+        "won",
+        "prize",
+        "lottery",
+        "borrowed from",
+        "loan from",
+        "someone returned my money"
+      ]
+    }
+  ],
+  "date_expressions": [
+    {
+      "surface": "today",
+      "meaning": "today"
+    },
+    {
+      "surface": "todya",
+      "meaning": "today"
+    },
+    {
+      "surface": "this morning",
+      "meaning": "today"
+    },
+    {
+      "surface": "this afternoon",
+      "meaning": "today"
+    },
+    {
+      "surface": "tonight",
+      "meaning": "today"
+    },
+    {
+      "surface": "just now",
+      "meaning": "today"
+    },
+    {
+      "surface": "right now",
+      "meaning": "today"
+    },
+    {
+      "surface": "yesterday",
+      "meaning": "yesterday"
+    },
+    {
+      "surface": "yestarday",
+      "meaning": "yesterday"
+    },
+    {
+      "surface": "last night",
+      "meaning": "yesterday"
+    },
+    {
+      "surface": "day before yesterday",
+      "meaning": "day_before_yesterday"
+    },
+    {
+      "surface": "the day before yesterday",
+      "meaning": "day_before_yesterday"
+    },
+    {
+      "surface": "<N> days ago",
+      "meaning": "<N>_days_ago"
+    },
+    {
+      "surface": "a week ago",
+      "meaning": "7_days_ago"
+    },
+    {
+      "surface": "last monday",
+      "meaning": "last_monday"
+    },
+    {
+      "surface": "on monday",
+      "meaning": "last_monday"
+    },
+    {
+      "surface": "this monday",
+      "meaning": "this_monday"
+    },
+    {
+      "surface": "last tuesday",
+      "meaning": "last_tuesday"
+    },
+    {
+      "surface": "on tuesday",
+      "meaning": "last_tuesday"
+    },
+    {
+      "surface": "this tuesday",
+      "meaning": "this_tuesday"
+    },
+    {
+      "surface": "last wednesday",
+      "meaning": "last_wednesday"
+    },
+    {
+      "surface": "on wednesday",
+      "meaning": "last_wednesday"
+    },
+    {
+      "surface": "this wednesday",
+      "meaning": "this_wednesday"
+    },
+    {
+      "surface": "last thursday",
+      "meaning": "last_thursday"
+    },
+    {
+      "surface": "on thursday",
+      "meaning": "last_thursday"
+    },
+    {
+      "surface": "this thursday",
+      "meaning": "this_thursday"
+    },
+    {
+      "surface": "last friday",
+      "meaning": "last_friday"
+    },
+    {
+      "surface": "on friday",
+      "meaning": "last_friday"
+    },
+    {
+      "surface": "this friday",
+      "meaning": "this_friday"
+    },
+    {
+      "surface": "last saturday",
+      "meaning": "last_saturday"
+    },
+    {
+      "surface": "on saturday",
+      "meaning": "last_saturday"
+    },
+    {
+      "surface": "this saturday",
+      "meaning": "this_saturday"
+    },
+    {
+      "surface": "last sunday",
+      "meaning": "last_sunday"
+    },
+    {
+      "surface": "on sunday",
+      "meaning": "last_sunday"
+    },
+    {
+      "surface": "this sunday",
+      "meaning": "this_sunday"
+    },
+    {
+      "surface": "last week",
+      "meaning": null,
+      "notes": "a PERIOD, not a day"
+    },
+    {
+      "surface": "this month",
+      "meaning": null,
+      "notes": "period"
+    },
+    {
+      "surface": "for august",
+      "meaning": null,
+      "notes": "the period the payment COVERS, not the date it was paid"
+    },
+    {
+      "surface": "tomorrow",
+      "meaning": null,
+      "notes": "FUTURE"
+    },
+    {
+      "surface": "next week",
+      "meaning": null,
+      "notes": "FUTURE"
+    },
+    {
+      "surface": "on the 12th",
+      "meaning": null,
+      "notes": "an ABSOLUTE calendar date; the enum is relative-only. Preserve in `note`."
+    }
+  ],
+  "merchants": [
+    {
+      "surface": "korzinka",
+      "canonical": "Korzinka",
+      "category": "groceries"
+    },
+    {
+      "surface": "korzinka.uz",
+      "canonical": "Korzinka",
+      "category": "groceries"
+    },
+    {
+      "surface": "makro",
+      "canonical": "Makro",
+      "category": "groceries"
+    },
+    {
+      "surface": "havas",
+      "canonical": "Havas",
+      "category": "groceries"
+    },
+    {
+      "surface": "carrefour",
+      "canonical": "Carrefour",
+      "category": "groceries"
+    },
+    {
+      "surface": "uzum market",
+      "canonical": "Uzum",
+      "category": "other",
+      "notes": "A VARIANT surface of Uzum, never a canonical output."
+    },
+    {
+      "surface": "uzum",
+      "canonical": "Uzum",
+      "category": "other",
+      "notes": "Marketplace - the category comes from the item bought."
+    },
+    {
+      "surface": "chorsu",
+      "canonical": "Chorsu Bozor",
+      "category": "groceries"
+    },
+    {
+      "surface": "yandex taxi",
+      "canonical": "Yandex Taxi",
+      "category": "transport"
+    },
+    {
+      "surface": "yandex go",
+      "canonical": "Yandex Go",
+      "category": "transport"
+    },
+    {
+      "surface": "yandex",
+      "canonical": "Yandex Taxi",
+      "category": "transport",
+      "notes": "Bare 'yandex' in a spending context resolves to the taxi. There is no merchant simply called 'Yandex'."
+    },
+    {
+      "surface": "uber",
+      "canonical": "Uber",
+      "category": "transport"
+    },
+    {
+      "surface": "bolt",
+      "canonical": "Bolt",
+      "category": "transport"
+    },
+    {
+      "surface": "mytaxi",
+      "canonical": "MyTaxi",
+      "category": "transport"
+    },
+    {
+      "surface": "uzum tezkor",
+      "canonical": "Uzum Tezkor",
+      "category": "dining"
+    },
+    {
+      "surface": "express24",
+      "canonical": "Express24",
+      "category": "dining"
+    },
+    {
+      "surface": "macdonalds",
+      "canonical": "McDonald's",
+      "category": "dining",
+      "notes": "user spelling drops the c/apostrophe"
+    },
+    {
+      "surface": "kfc",
+      "canonical": "KFC",
+      "category": "dining"
+    },
+    {
+      "surface": "evos",
+      "canonical": "Evos",
+      "category": "dining"
+    },
+    {
+      "surface": "les ailes",
+      "canonical": "Les Ailes",
+      "category": "dining"
+    },
+    {
+      "surface": "oqtepa",
+      "canonical": "Oqtepa Lavash",
+      "category": "dining"
+    },
+    {
+      "surface": "chopar",
+      "canonical": "Chopar Pizza",
+      "category": "dining"
+    },
+    {
+      "surface": "coffee house",
+      "canonical": "Coffee House",
+      "category": "cafe_coffee"
+    },
+    {
+      "surface": "starbucks",
+      "canonical": "Starbucks",
+      "category": "cafe_coffee"
+    },
+    {
+      "surface": "bon",
+      "canonical": "Bon!",
+      "category": "cafe_coffee"
+    },
+    {
+      "surface": "beeline",
+      "canonical": "Beeline",
+      "category": "communication"
+    },
+    {
+      "surface": "ucell",
+      "canonical": "Ucell",
+      "category": "communication"
+    },
+    {
+      "surface": "uzmobile",
+      "canonical": "Uzmobile",
+      "category": "communication"
+    },
+    {
+      "surface": "mobiuz",
+      "canonical": "Mobiuz",
+      "category": "communication"
+    },
+    {
+      "surface": "payme",
+      "canonical": null,
+      "category": null,
+      "notes": "PAYMENT RAIL / CARD SCHEME, NOT A MERCHANT. 'X orqali to'ladim' / 'оплатил через X' must leave merchant=null and take the category from the real payee. THE ONE EXCEPTION: when the rail is itself the party charging - its own commission or transfer fee - it does occupy the merchant slot with category=fees."
+    },
+    {
+      "surface": "click",
+      "canonical": null,
+      "category": null,
+      "notes": "PAYMENT RAIL / CARD SCHEME, NOT A MERCHANT. 'X orqali to'ladim' / 'оплатил через X' must leave merchant=null and take the category from the real payee. THE ONE EXCEPTION: when the rail is itself the party charging - its own commission or transfer fee - it does occupy the merchant slot with category=fees."
+    },
+    {
+      "surface": "uzcard",
+      "canonical": null,
+      "category": null,
+      "notes": "PAYMENT RAIL / CARD SCHEME, NOT A MERCHANT. 'X orqali to'ladim' / 'оплатил через X' must leave merchant=null and take the category from the real payee. THE ONE EXCEPTION: when the rail is itself the party charging - its own commission or transfer fee - it does occupy the merchant slot with category=fees."
+    },
+    {
+      "surface": "humo",
+      "canonical": null,
+      "category": null,
+      "notes": "PAYMENT RAIL / CARD SCHEME, NOT A MERCHANT. 'X orqali to'ladim' / 'оплатил через X' must leave merchant=null and take the category from the real payee. THE ONE EXCEPTION: when the rail is itself the party charging - its own commission or transfer fee - it does occupy the merchant slot with category=fees."
+    },
+    {
+      "surface": "kapitalbank",
+      "canonical": "Kapitalbank",
+      "category": "fees"
+    },
+    {
+      "surface": "tbc",
+      "canonical": "TBC Bank",
+      "category": "fees"
+    },
+    {
+      "surface": "texnomart",
+      "canonical": "Texnomart",
+      "category": "household"
+    },
+    {
+      "surface": "mediapark",
+      "canonical": "Mediapark",
+      "category": "household"
+    },
+    {
+      "surface": "idea",
+      "canonical": "Idea",
+      "category": "household"
+    },
+    {
+      "surface": "zara",
+      "canonical": "Zara",
+      "category": "clothing"
+    },
+    {
+      "surface": "lc waikiki",
+      "canonical": "LC Waikiki",
+      "category": "clothing"
+    },
+    {
+      "surface": "netflix",
+      "canonical": "Netflix",
+      "category": "subscriptions"
+    },
+    {
+      "surface": "spotify",
+      "canonical": "Spotify",
+      "category": "subscriptions"
+    },
+    {
+      "surface": "icloud",
+      "canonical": "iCloud",
+      "category": "subscriptions"
+    },
+    {
+      "surface": "chatgpt",
+      "canonical": "ChatGPT",
+      "category": "subscriptions"
+    },
+    {
+      "surface": "youtube premium",
+      "canonical": "YouTube Premium",
+      "category": "subscriptions"
+    },
+    {
+      "surface": "uzbekistan airways",
+      "canonical": "Uzbekistan Airways",
+      "category": "travel"
+    },
+    {
+      "surface": "wizz",
+      "canonical": "Wizz Air",
+      "category": "travel"
+    },
+    {
+      "surface": "upwork",
+      "canonical": "Upwork",
+      "category": "freelance"
+    },
+    {
+      "surface": "oloy",
+      "canonical": "Oloy Bozori",
+      "category": "groceries"
+    },
+    {
+      "surface": "wildberries",
+      "canonical": "Wildberries",
+      "category": "clothing"
+    },
+    {
+      "surface": "atto",
+      "canonical": null,
+      "category": null,
+      "notes": "PAYMENT RAIL / CARD SCHEME, NOT A MERCHANT. 'X orqali to'ladim' / 'оплатил через X' must leave merchant=null and take the category from the real payee. THE ONE EXCEPTION: when the rail is itself the party charging - its own commission or transfer fee - it does occupy the merchant slot with category=fees."
+    },
+    {
+      "surface": "black bear",
+      "canonical": "Black Bear Coffee",
+      "category": "cafe_coffee"
+    },
+    {
+      "surface": "olx",
+      "canonical": "OLX",
+      "category": "other"
+    },
+    {
+      "surface": "yandex eats",
+      "canonical": "Yandex Eats",
+      "category": "dining"
+    },
+    {
+      "surface": "yandex plus",
+      "canonical": "Yandex Plus",
+      "category": "subscriptions"
+    },
+    {
+      "surface": "yandex lavka",
+      "canonical": "Yandex Lavka",
+      "category": "groceries"
+    },
+    {
+      "surface": "korzinka go",
+      "canonical": "Korzinka Go",
+      "category": "groceries"
+    },
+    {
+      "surface": "artel",
+      "canonical": "Artel",
+      "category": "household"
+    },
+    {
+      "surface": "max way",
+      "canonical": "Max Way",
+      "category": "dining"
+    },
+    {
+      "surface": "chinoz bozor",
+      "canonical": "Chinoz bozor",
+      "category": "groceries"
+    },
+    {
+      "surface": "uzgasoil",
+      "canonical": "UzGasOil",
+      "category": "fuel"
+    },
+    {
+      "surface": "hududgaz",
+      "canonical": "Hududgaz",
+      "category": "utilities"
+    },
+    {
+      "surface": "alif",
+      "canonical": "Alif",
+      "category": "other"
+    },
+    {
+      "surface": "anor",
+      "canonical": "Anor",
+      "category": "other"
+    },
+    {
+      "surface": "zoomrad",
+      "canonical": "Zoomrad",
+      "category": "other"
+    },
+    {
+      "surface": "magnum",
+      "canonical": "Magnum",
+      "category": "groceries"
+    }
+  ],
+  "noise_words": [
+    "add",
+    "log",
+    "note",
+    "record",
+    "put",
+    "please",
+    "pls",
+    "app",
+    "a",
+    "an",
+    "the",
+    "for",
+    "on",
+    "at",
+    "in",
+    "to",
+    "of",
+    "with",
+    "from",
+    "by",
+    "i",
+    "im",
+    "i'm",
+    "my",
+    "me",
+    "it",
+    "was",
+    "is",
+    "were",
+    "some",
+    "just",
+    "like",
+    "something",
+    "smth",
+    "also",
+    "and",
+    "then",
+    "ok",
+    "okay",
+    "hmm",
+    "uh",
+    "um",
+    "err",
+    "wait",
+    "total",
+    "totally",
+    "all",
+    "only",
+    "spent money",
+    "money",
+    "receipt",
+    "no receipt",
+    "yeah",
+    "yep",
+    "so",
+    "well",
+    "kinda",
+    "sort of"
+  ],
+  "noise_words_notes": "Hedges (about/around/roughly/maybe/i think/or so) moved to hedge_words, self-correction markers (no wait/actually) to self_correction, and payment methods (by card/karta/naqd/in cash) to payment_methods. None of them are filler.",
+  "magnitude_ellipsis": {
+    "rule": "SAME RULE AS UZBEK AND RUSSIAN. A bare integer < 1000 with no magnitude word and no currency word means that many THOUSAND so'm: 'coffee 15' -> 15000, 'taxi 30 today' -> 30000, 'add outcome 200' -> 200000. The old corpus answered 'kofe 15' and 'coffee 15' 1000x apart depending only on a language tag guessed from two tokens; that is now fixed.",
+    "counter_rule": "An explicit currency word makes the number literal: 'log 20 dollars taxi' = 20 USD.",
+    "counter_rule_2": "Digits >= 1000 are already literal: '45000', '23000'.",
+    "counter_rule_3": "A number followed by a counter (2 coffees, 3 kg, x 2, 3 nights) is a QUANTITY."
+  },
+  "date_notes": "See conventions.date_enum. Emits only the legal enum; there are no sentinel values.",
+  "conventions": {
+    "purpose": "Decision rules shared by all four lexicons and by every line of the corpus. Where a rule is stated here, no file may contradict it.",
+    "magnitude_ellipsis": "A bare integer < 1000 with NO magnitude word and NO currency word in an expense/income frame means that many THOUSAND so'm ('taksiga 45' / 'такси 25' / 'coffee 15' -> 45000 / 25000 / 15000). THIS APPLIES IN EVERY LANGUAGE - the app is UZS-first and the rule must not depend on a language tag guessed from two tokens. Counter-rules: (a) if an explicit currency word is present the number is literal ('5 dollar' = 5); (b) digits >= 1000 are already literal; (c) a number immediately followed by -ta / kg / kilo / dona / litr / marta / штук / foiz / % is a QUANTITY, not an amount.",
+    "currency": "currency is filled ONLY from an explicit currency token in the text. A bare number yields currency=null and the app applies the user's default later. Never infer UZS from a magnitude word ('ming', 'тыщ', 'k') and never from plausibility.",
+    "reject_convention": "Queries, balance/budget statements, negations, future intentions, cancelled or returned purchases, price commentary, third-party payments and app commands are NOT transactions. They are labelled confidence = 0.0 with EVERY slot blanked: amount, currency, merchant, note and date all null and category 'other'. A single `confidence == 0.0` gate is therefore sufficient to refuse, in all four languages. `kind` has no null case in the schema, so it carries the direction the utterance implies.",
+    "multi_transaction": "When one utterance contains several transactions, expected = the FIRST transaction only. Amounts are NEVER summed (a bill plus a tip is two records, not one total) and the line is scored 0.4. The remaining records cannot be expressed in a one-record schema and must be surfaced by the app.",
+    "transfer_class": "ATM withdrawals, wallet top-ups, moving money to savings, lending, borrowing, repaying a loan, P2P card transfers and currency exchange move money without consuming it. The schema has no `transfer` kind, so they are recorded as expense/other (out) or income/other_income (in) at a FIXED confidence of 0.4 for the whole class.",
+    "date_enum": "The ONLY legal date values are: today, yesterday, day_before_yesterday, last_<weekday>, this_<weekday>, <N>_days_ago, and null. There are no sentinels (no AMBIGUOUS/FUTURE/RECURRING/UNSUPPORTED) and no bare weekday names. Resolution rules: a time of day (ertalab / kechqurun / tushda / hozir / утром / вечером / this morning / tonight) -> today; a BARE weekday with no 'o'tgan'/'shu'/'прошлый'/'этот'/'last'/'this' modifier -> null, because it is genuinely ambiguous between past and future; an explicit day COUNT ('7 kun oldin', 'неделю назад', 'a week ago') -> <N>_days_ago; a PERIOD ('o'tgan hafta', 'на прошлой неделе', 'last week', 'o'tgan oy', 'this month', 'на выходных') -> null, because resolving it to a day would be an invention; an absolute calendar date ('8 mart', '1-sentabr', 'the 12th') -> null, with the phrase preserved in `note`; a recurrence ('har oy', 'oyiga', 'kuniga') -> null.",
+    "confidence_scale": "Six points only, each with a written meaning. 0.95 = unambiguous, every slot recoverable. 0.8 = one small inference (fuzzy merchant match, cross-script token, spoken numeral, hedged amount). 0.6 = exactly one genuinely underdetermined slot (magnitude ellipsis, contested category, approximation). 0.4 = two or more underdetermined slots, a missing amount, a multi-transaction line, or the transfer class. 0.2 = intent is present but nothing is loggable - the app must prompt. 0.0 = not a transaction; refuse. `difficulty` is derived from this: 0.95 easy, 0.8 medium, <= 0.6 hard.",
+    "note_field": "`note` is a SHORT EXTRACTIVE span of the user's own words - the item or service, in the language and script of the utterance - or null. It is never annotator commentary, never a translation, never a meta-description of the parse, and never a date phrase (except an absolute calendar date, which has nowhere else to go). All explanation belongs in the corpus row's `notes` field, which is not a model output.",
+    "merchant_canonicalisation": "One brand yields exactly ONE gold string in every file: Korzinka, Korzinka Go, Makro, Havas, Chorsu Bozor, Oloy Bozori, Uzum ('uzum market' is a VARIANT surface of it, never a canonical), Evos, Oqtepa Lavash, Chopar Pizza, Max Way, Les Ailes, KFC, McDonald's, Express24, Yandex Eats, Yandex Taxi (bare 'yandex' in a spending context resolves here), Yandex Go, Yandex Plus, Yandex Lavka, Bolt, Uber, MyTaxi, Beeline, Ucell, Uzmobile, Mobiuz, Humans, Texnomart, Mediapark, Idea, Artel, Netflix, Spotify, iCloud, ChatGPT, Zara, Starbucks, Black Bear Coffee, OLX, Wildberries, Upwork, Kapitalbank, TBC Bank, Alif, Anor, Zoomrad, UzGasOil, Hududgaz. A personal name is NEVER a merchant.",
+    "category_rules": {
+      "cafe_vs_dining": "The VENUE word wins over the amount and over what was eaten. cafe / kafe / кафе / kofeynya / choy / kofe and the drink nouns -> cafe_coffee. restoran / choyxona / osh / lavash / somsa / burger / pizza / obed / tushlik and the meal nouns -> dining.",
+      "groceries_vs_dining": "Raw ingredients and supermarket/bozor merchants -> groceries, including supermarket DELIVERY. Prepared food, food delivery and eat-in venues -> dining.",
+      "gaz": "The VERB decides, never the noun: quydim / заправил / залил / 'filled the tank' -> fuel; to'ladim / заплатил / 'gaz puli' / 'за газ' / 'gas bill' -> utilities.",
+      "car_spend": "Consumed into the tank -> fuel. Service, parts, wash (moyka), parking, tyres, engine oil -> transport. State-imposed or contractual charges (shtraf / jarima / ГАИ / insurance / notary / customs) -> fees, even when a car triggered them.",
+      "communication_vs_utilities": "Billed by a TELECOM (mobile balance, HOME INTERNET, tariff, SIM) -> communication. Billed by the building or the municipality (svet, gaz bill, suv, issiq suv, chiqindi, kommunalka, domofon, lift, TSJ, mahalla puli) -> utilities. Home internet is communication in EVERY file.",
+      "household_vs_other": "Durable goods for the DWELLING (fridge, TV, kettle, furniture, carpet, lamps, remont, tools) -> household. PORTABLE PERSONAL DEVICES and their repairs (phone, laptop, macbook, headphones/naushnik, tablet, chargers, cases) -> other, in every language. The corpus has 8+ lines pleading for a dedicated `electronics` category; until the schema gains one, `other` is the agreed home.",
+      "memberships": "Physical-activity facilities (gym, sportzal, bassein, fitnes) -> health regardless of the word abonement/membership. Media and software recurring charges -> subscriptions. Venues attended for fun (kino, akvapark, bouling, konsert, teatr) -> entertainment.",
+      "beneficiary": "A NON-HUMAN beneficiary (mushuk / it / kuchuk / коту / собаке / cat / dog) -> pets, always. For a human beneficiary: if the object is a gift-type object (sovg'a / podarok / gul / atir / buket / present / flowers / toy) -> gifts; else if the object has its own category (dori -> health, kitob -> education, kiyim -> clothing) -> that category; else (bare cash) -> family.",
+      "ceremonies": "to'y / ma'raka / nikoh / gap / gashtak / xudoyi / beshik to'y / sunnat to'y / yubiley and any named gift object -> gifts. Unconditional cash to a relative -> family. sadaqa / ehson / zakot / masjid / xayriya / fond / yetimxona -> charity.",
+      "child_spend": "A named institution (maktab, bog'cha, universitet, kurs, kontrakt) wins over the physical item: a school uniform is education, a child's contract is education. Ordinary clothes with no institution named stay clothing.",
+      "investment_vs_other_income": "Proceeds from a financial instrument or income-producing asset (deposit interest, dividends, crypto, a flat rented out) -> investment. Proceeds from selling a personal possession -> other_income.",
+      "water": "The item or preposition decides, NEVER the amount size: 'бутылка воды' / 'suv oldim' -> groceries; 'за воду' / 'suv puli' -> utilities. Category-from-magnitude is not a rule a deterministic parser may implement."
+    }
+  },
+  "negation_markers": [
+    {
+      "surface": "nothing",
+      "lang": "en",
+      "notes": "'spent nothing today'"
+    },
+    {
+      "surface": "didnt / didn't",
+      "lang": "en"
+    },
+    {
+      "surface": "almost bought",
+      "lang": "en"
+    },
+    {
+      "surface": "changed my mind",
+      "lang": "en"
+    },
+    {
+      "surface": "not",
+      "lang": "en",
+      "notes": "CAUTION: also the self-correction marker ('300k not 400k'), where the FIRST figure wins"
+    }
+  ],
+  "query_markers": [
+    {
+      "surface": "how much",
+      "lang": "en"
+    },
+    {
+      "surface": "show me",
+      "lang": "en"
+    },
+    {
+      "surface": "what is my balance",
+      "lang": "en"
+    },
+    {
+      "surface": "is ... too much",
+      "lang": "en",
+      "notes": "an opinion question"
+    }
+  ],
+  "intent_markers": [
+    {
+      "surface": "tomorrow",
+      "lang": "en",
+      "meaning": "future"
+    },
+    {
+      "surface": "will spend",
+      "lang": "en",
+      "meaning": "future"
+    },
+    {
+      "surface": "need to pay",
+      "lang": "en",
+      "meaning": "future"
+    },
+    {
+      "surface": "wanted to buy",
+      "lang": "en",
+      "meaning": "cancelled"
+    },
+    {
+      "surface": "i earn",
+      "lang": "en",
+      "meaning": "standing_fact",
+      "notes": "a standing salary figure, not a payday event"
+    }
+  ],
+  "hedge_words": {
+    "notes": "Hedge, polarity and range markers. THESE ARE NOT NOISE WORDS. Stripping them turns 'chut ne kupil kurtku za 900 tysh' into a logged 900 000 purchase and turns every estimate into a hard figure. They must survive tokenisation and lower confidence (approximate -> 0.6) or force a reject (polarity).",
+    "entries": [
+      {
+        "surface": "about",
+        "lang": "en",
+        "effect": "approximate"
+      },
+      {
+        "surface": "around",
+        "lang": "en",
+        "effect": "approximate"
+      },
+      {
+        "surface": "roughly",
+        "lang": "en",
+        "effect": "approximate"
+      },
+      {
+        "surface": "i think",
+        "lang": "en",
+        "effect": "approximate"
+      },
+      {
+        "surface": "or maybe",
+        "lang": "en",
+        "effect": "two_candidates",
+        "notes": "two candidate amounts -> null the amount"
+      }
+    ]
+  },
+  "payment_methods": {
+    "notes": "HOW the money moved. It is metadata, never the merchant and never the category. 'naliсhkoy 200 tysh za produkty' is groceries; the method word must not reach the merchant slot.",
+    "entries": [
+      {
+        "surface": "cash",
+        "lang": "en",
+        "method": "cash"
+      },
+      {
+        "surface": "in cash",
+        "lang": "en",
+        "method": "cash"
+      },
+      {
+        "surface": "by card",
+        "lang": "en",
+        "method": "card"
+      },
+      {
+        "surface": "transferred",
+        "lang": "en",
+        "method": "transfer"
+      }
+    ]
+  },
+  "transfer_markers": {
+    "notes": "Money moving WITHOUT being consumed. The schema has no `transfer` kind, so every member of this class is expense/other (out) or income/other_income (in) at a FIXED confidence of 0.4.",
+    "entries": [
+      {
+        "surface": "withdrew",
+        "lang": "en",
+        "kind": "atm_withdrawal"
+      },
+      {
+        "surface": "borrowed from",
+        "lang": "en",
+        "kind": "borrow"
+      },
+      {
+        "surface": "lent",
+        "lang": "en",
+        "kind": "lend"
+      },
+      {
+        "surface": "to savings",
+        "lang": "en",
+        "kind": "savings"
+      },
+      {
+        "surface": "instalment",
+        "lang": "en",
+        "kind": "instalment"
+      }
+    ]
+  },
+  "per_unit_frames": [
+    {
+      "surface": "at <X> each",
+      "lang": "en",
+      "meaning": "price per item"
+    },
+    {
+      "surface": "split between <N>",
+      "lang": "en",
+      "meaning": "record the user's share"
+    },
+    {
+      "surface": "my share",
+      "lang": "en",
+      "meaning": "the user's share"
+    }
+  ],
+  "self_correction": {
+    "rule": "The speaker restates an amount mid-utterance. Which figure wins depends on the marker: 'no wait' / 'yo'q' / 'emas' / 'нет' / 'ой' / 'то есть' -> the LATER figure is correct. 'not X' / 'X emas Y' with the correction FOLLOWING -> also the later figure. But English 'paid 300k not 400k' puts the correction second and negates it, so the FIRST figure wins. Confidence 0.6.",
+    "examples": [
+      "obedga 50 ming emas 60 ming ketdi",
+      "taksiga 25 ming yo'q 35",
+      "такси 25 нет 35",
+      "потратил 50 ой 60",
+      "300 то есть 350",
+      "i spent 50k no wait 60k",
+      "paid 300k not 400k"
+    ]
+  },
+  "regret_markers": {
+    "notes": "Loss-aversion / regret vocabulary. The app is built on loss aversion, so these are the emotionally loaded utterances it most needs to handle. CRITICAL: affect is NOT a reject signal - 'yana 200 ming behuda ketdi' is a real 200 000 expense. Only 'pulim tugadi' and its kin, which describe a state rather than an event, are rejects.",
+    "entries": [
+      {
+        "surface": "again",
+        "lang": "en"
+      },
+      {
+        "surface": "wasted",
+        "lang": "en"
+      }
+    ]
+  },
+  "bank_sms_paste": {
+    "rule": "A large share of real input is PASTED VERBATIM from a bank push notification. Take the FIRST amount (the debit/credit) and ignore the trailing balance. The merchant often appears as an ALL-CAPS Latin string inside Cyrillic text. 'на сумму' is the most frequent real surface of сумма in payment language - it means 'in the amount of', it is NOT the currency сум.",
+    "examples": [
+      "Списание 45 000 UZS. Korzinka. Баланс 1 234 567",
+      "Оплата на сумму 340 000 сум",
+      "Покупка 120000 UZS YANDEX GO. Доступно 890000",
+      "Popolnenie 5 200 000 UZS. Zarplata"
+    ]
+  },
+  "matching_rules": [
+    {
+      "rule": "'gas' is ambiguous and the VERB/NOUN decides",
+      "detail": "'gas' + bill/utilities context -> utilities; 'gas' + station/tank/filled -> fuel. The noun alone never decides. See conventions.category_rules.gaz."
+    },
+    {
+      "rule": "'outcome' is only an expense marker in the app-command frame",
+      "detail": "'add outcome 12k' is an expense; 'outcome was good yesterday' is the ordinary English noun and must be rejected."
+    },
+    {
+      "rule": "'deposit' removed from rent keywords",
+      "detail": "The bare keyword could never fire correctly - the corpus resolves 'deposit interest' to investment and 'rent deposit returned' to refund. Only the multiword 'rent deposit' stays under rent."
+    },
+    {
+      "rule": "longest match wins",
+      "detail": "'uzum market' beats 'uzum'; 'yandex plus' beats 'yandex'; 'gas bill' beats 'gas'."
+    }
+  ]
+}
