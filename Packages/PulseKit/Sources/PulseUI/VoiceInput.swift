@@ -87,8 +87,10 @@ public final class VoiceInput {
 
     public var isListening: Bool { state == .listening }
 
+    /// The engine lives outside this actor on purpose — see ``AudioCapture``.
+    private let capture = AudioCapture()
+
     #if os(iOS)
-        private let audioEngine = AVAudioEngine()
         private var recognizer: SFSpeechRecognizer?
         private var request: SFSpeechAudioBufferRecognitionRequest?
         private var task: SFSpeechRecognitionTask?
@@ -134,30 +136,11 @@ public final class VoiceInput {
             self.request = request
 
             do {
-                let session = AVAudioSession.sharedInstance()
-                try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers])
-                try session.setActive(true, options: .notifyOthersOnDeactivation)
-
-                let input = audioEngine.inputNode
-                let format = input.outputFormat(forBus: 0)
-
-                // installTap traps — it does not throw — when handed a format with no sample rate or
-                // no channels, which is exactly what an inactive or hijacked audio session yields.
-                // Checking first turns a crash into a message.
-                guard format.sampleRate > 0, format.channelCount > 0 else {
-                    state = .failed("Microphone unavailable")
-                    return
-                }
-
-                input.removeTap(onBus: 0)
-                input.installTap(onBus: 0, bufferSize: 1_024, format: format) { [weak self] buffer, _ in
-                    request.append(buffer)
-                    let level = Self.loudness(of: buffer)
+                // Levels arrive from the audio thread; the hop to the main actor happens here, once,
+                // rather than being baked into a closure that must not be isolated at all.
+                try capture.start(appendingTo: request) { [weak self] level in
                     Task { @MainActor in self?.push(level: level) }
                 }
-
-                audioEngine.prepare()
-                try audioEngine.start()
                 state = .listening
 
                 task = recognizer.recognitionTask(with: request) { [weak self] result, error in
@@ -181,16 +164,12 @@ public final class VoiceInput {
     }
 
     public func stop() {
+        capture.stop()
         #if os(iOS)
-            if audioEngine.isRunning {
-                audioEngine.stop()
-                audioEngine.inputNode.removeTap(onBus: 0)
-            }
             request?.endAudio()
             task?.cancel()
             request = nil
             task = nil
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         #endif
         if state == .listening { state = .idle }
         levels = Array(repeating: 0.06, count: levels.count)
@@ -209,21 +188,6 @@ public final class VoiceInput {
     }
 
     #if os(iOS)
-        /// RMS loudness, compressed so ordinary speech fills the bar rather than hugging the floor.
-        private static func loudness(of buffer: AVAudioPCMBuffer) -> Double {
-            guard let channel = buffer.floatChannelData?[0] else { return 0.06 }
-            let count = Int(buffer.frameLength)
-            guard count > 0 else { return 0.06 }
-
-            var sum: Float = 0
-            for index in 0..<count {
-                sum += channel[index] * channel[index]
-            }
-            let rms = (sum / Float(count)).squareRoot()
-            // Speech sits far below full scale; a straight linear mapping looks dead.
-            let scaled = min(1, Double(rms) * 9)
-            return max(0.06, scaled)
-        }
 
         /// Ask for microphone and speech permission.
         ///
