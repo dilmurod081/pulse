@@ -1,7 +1,7 @@
 import Foundation
 import PulseCore
 
-/// The structured reading of an utterance, before it becomes a real ``Transaction``.
+/// The structured reading of an utterance, before it becomes a real ``LedgerEntry``.
 ///
 /// Every field except `kind` is optional, because a real utterance is often incomplete — "obed 45"
 /// names no currency and no date, and pretending otherwise is how a parser ends up confidently wrong.
@@ -168,14 +168,14 @@ extension ParsedTransaction {
         calendar: Calendar = .autoupdatingCurrent,
         source: EntrySource,
         rawInput: String?
-    ) -> Transaction? {
+    ) -> LedgerEntry? {
         guard let amount, let category else { return nil }
 
         let resolvedCurrency = currency ?? baseCurrency
         let money = Money(decimalMajor: amount, currency: resolvedCurrency)
         let when = (date ?? .today).resolve(now: now, calendar: calendar)
 
-        return Transaction(
+        return LedgerEntry(
             kind: kind,
             amount: money,
             baseCurrency: baseCurrency,

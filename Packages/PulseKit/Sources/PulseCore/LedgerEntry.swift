@@ -20,7 +20,7 @@ public enum EntrySource: String, Hashable, Sendable, Codable, CaseIterable {
 /// was true when they spent it**, frozen forever. Recomputing history from today's rate would mean last
 /// year's lunch silently changes price every morning, which makes trends meaningless and trust
 /// impossible. Storing both costs a few bytes and removes a whole class of confusing bugs.
-public struct Transaction: Identifiable, Hashable, Sendable, Codable {
+public struct LedgerEntry: Identifiable, Hashable, Sendable, Codable {
 
     public let id: UUID
 
@@ -137,7 +137,7 @@ public struct Transaction: Identifiable, Hashable, Sendable, Codable {
 
 // MARK: - Aggregation
 
-extension Sequence where Element == Transaction {
+extension Sequence where Element == LedgerEntry {
 
     /// Net movement in the base currency: income minus expenses.
     public func net(in baseCurrency: Currency) -> Money {
@@ -157,7 +157,7 @@ extension Sequence where Element == Transaction {
     }
 
     /// Expense totals per category, positive amounts, largest first.
-    public func spendByTransactionCategory(in baseCurrency: Currency) -> [(category: TransactionCategory, total: Money)] {
+    public func spendByCategory(in baseCurrency: Currency) -> [(category: TransactionCategory, total: Money)] {
         var totals: [TransactionCategory: Money] = [:]
         for transaction in self where transaction.kind == .expense {
             let running = totals[transaction.category] ?? Money.zero(baseCurrency)

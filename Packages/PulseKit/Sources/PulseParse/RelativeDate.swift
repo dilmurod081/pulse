@@ -30,7 +30,7 @@ public enum RelativeDate: Hashable, Sendable {
             self == .sunday ? 1 : rawValue + 1
         }
 
-        var name: String {
+        public var name: String {
             switch self {
             case .monday: "monday"
             case .tuesday: "tuesday"
@@ -42,7 +42,7 @@ public enum RelativeDate: Hashable, Sendable {
             }
         }
 
-        static func named(_ name: String) -> Weekday? {
+        public static func named(_ name: String) -> Weekday? {
             allCases.first { $0.name == name.lowercased() }
         }
     }

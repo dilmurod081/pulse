@@ -3,7 +3,7 @@ import Testing
 
 @testable import PulseCore
 
-@Suite("Transaction")
+@Suite("LedgerEntry")
 struct TransactionTests {
 
     private let base = Currency.uzs
@@ -14,8 +14,8 @@ struct TransactionTests {
         rate: Decimal? = nil,
         category: TransactionCategory = .other,
         daysAgo: Int = 0
-    ) -> Transaction {
-        Transaction(
+    ) -> LedgerEntry {
+        LedgerEntry(
             kind: .expense,
             amount: Money(major: major, currency: currency),
             baseCurrency: base,
@@ -26,8 +26,8 @@ struct TransactionTests {
         )
     }
 
-    private func income(_ major: Int64, category: TransactionCategory = .salary) -> Transaction {
-        Transaction(
+    private func income(_ major: Int64, category: TransactionCategory = .salary) -> LedgerEntry {
+        LedgerEntry(
             kind: .income,
             amount: Money(major: major, currency: base),
             baseCurrency: base,
@@ -88,13 +88,13 @@ struct TransactionTests {
 
     @Test("Empty ledger aggregates to zero rather than trapping")
     func emptyAggregates() {
-        let empty: [Transaction] = []
+        let empty: [LedgerEntry] = []
         #expect(empty.net(in: base).isZero)
         #expect(empty.totalSpent(in: base).isZero)
-        #expect(empty.spendByTransactionCategory(in: base).isEmpty)
+        #expect(empty.spendByCategory(in: base).isEmpty)
     }
 
-    @Test("TransactionCategory breakdown sums per category, ignores income, and sorts by size")
+    @Test("Category breakdown sums per category, ignores income, and sorts by size")
     func categoryBreakdown() {
         let ledger = [
             expense(45_000, category: .dining),
@@ -102,17 +102,17 @@ struct TransactionTests {
             expense(90_000, category: .groceries),
             income(8_000_000),
         ]
-        let breakdown = ledger.spendByTransactionCategory(in: base)
+        let breakdown = ledger.spendByCategory(in: base)
         #expect(breakdown.count == 2)
         #expect(breakdown[0].category == .groceries)
         #expect(breakdown[0].total == Money(major: 90_000, currency: .uzs))
         #expect(breakdown[1].category == .dining)
         #expect(breakdown[1].total == Money(major: 60_000, currency: .uzs))
-        // TransactionCategory totals must reconcile with the overall total.
+        // Category totals must reconcile with the overall total.
         #expect(breakdown.map(\.total).total(in: base) == ledger.totalSpent(in: base))
     }
 
-    @Test("TransactionCategory kind matches the ledger side it belongs to")
+    @Test("Category kind matches the ledger side it belongs to")
     func categoryKinds() {
         #expect(TransactionCategory.groceries.kind == .expense)
         #expect(TransactionCategory.salary.kind == .income)
@@ -122,7 +122,7 @@ struct TransactionTests {
         #expect(TransactionCategory.expenseCategories.count + TransactionCategory.incomeCategories.count == TransactionCategory.allCases.count)
     }
 
-    @Test("TransactionCategory raw values are the stable wire format shared with the model")
+    @Test("Category raw values are the stable wire format shared with the model")
     func categoryRawValuesAreStable() {
         // These strings appear verbatim in the training corpus. Changing one is a migration.
         #expect(TransactionCategory.cafeCoffee.rawValue == "cafe_coffee")
@@ -138,18 +138,18 @@ struct TransactionTests {
         #expect(TransactionCategory.fallback(for: .income) == .otherIncome)
     }
 
-    @Test("Transaction survives a Codable round trip")
+    @Test("LedgerEntry survives a Codable round trip")
     func codable() throws {
         let original = expense(10, .usd, rate: Decimal(12_800), category: .clothing)
         let data = try JSONEncoder().encode(original)
-        let decoded = try JSONDecoder().decode(Transaction.self, from: data)
+        let decoded = try JSONDecoder().decode(LedgerEntry.self, from: data)
         #expect(decoded == original)
         #expect(decoded.fxRate == Decimal(12_800))
     }
 
     @Test("Language-sourced entries are flagged and keep the original utterance")
     func languageSource() {
-        let spoken = Transaction(
+        let spoken = LedgerEntry(
             kind: .expense,
             amount: Money(major: 45_000, currency: .uzs),
             baseCurrency: base,
