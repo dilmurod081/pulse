@@ -16,7 +16,7 @@ import Tokenizers
 /// has already answered by the time we are called, so nothing about loading or running the model may
 /// block the interface: weights load lazily on first use, generation runs off the main actor, and any
 /// failure is reported rather than thrown at the user.
-actor MLXExpenseModel: ExpenseModel {
+actor MLXExpenseModel: ExpenseModel, ConversationModel {
 
     /// Where the exported model directory lives inside the bundle.
     private static let bundledDirectoryName = "PulseModel"
@@ -76,6 +76,49 @@ actor MLXExpenseModel: ExpenseModel {
             }
             return output
         }
+    }
+
+    /// Continue a conversation.
+    ///
+    /// Same weights, different system prompt — that string is the only thing selecting conversation
+    /// mode over extraction mode, which is why it lives in one place and is asserted to match the
+    /// training script.
+    func reply(to history: [ChatTurn]) async throws -> String {
+        let container = try await loadIfNeeded()
+        let trimmed = Array(history.suffix(Self.historyLimit))
+
+        return try await container.perform { context in
+            var messages: [Chat.Message] = [.system(Self.chatSystemPrompt)]
+            for turn in trimmed {
+                messages.append(turn.isUser ? .user(turn.text) : .assistant(turn.text))
+            }
+            let input = try await context.processor.prepare(input: .init(chat: messages))
+
+            // A little warmth is wanted here, unlike extraction where the answer is exact.
+            let parameters = GenerateParameters(maxTokens: 220, temperature: 0.7, topP: 0.9)
+
+            var output = ""
+            let stream = try MLXLMCommon.generate(
+                input: input, parameters: parameters, context: context
+            )
+            for await item in stream {
+                if let chunk = item.chunk { output += chunk }
+            }
+            return Self.cleaned(output)
+        }
+    }
+
+    /// Strip Qwen's thinking block and any stray JSON.
+    ///
+    /// The model also answers with transactions under the other prompt, and occasionally leaks that
+    /// shape into a reply. Showing a user raw JSON in a chat bubble is worse than showing nothing.
+    private static func cleaned(_ text: String) -> String {
+        var out = text
+        if let end = out.range(of: "</think>") {
+            out = String(out[end.upperBound...])
+        }
+        out = out.replacingOccurrences(of: "<think>", with: "")
+        return out.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     // MARK: - Loading

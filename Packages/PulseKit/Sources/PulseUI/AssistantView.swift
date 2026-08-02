@@ -41,6 +41,9 @@ public struct AssistantView: View {
 
     private let parser: ExpenseParser
     private let interpreter: LayeredInterpreter?
+    /// The free-chat path. Optional: without it the assistant still logs and answers, it just cannot
+    /// hold a conversation, which is a reasonable build to ship.
+    private let conversation: (any ConversationModel)?
     private let baseCurrency: Currency
     private let entries: () -> [LedgerEntry]
     private let onCommit: (LedgerEntry) -> Void
@@ -48,12 +51,14 @@ public struct AssistantView: View {
     public init(
         parser: ExpenseParser,
         interpreter: LayeredInterpreter? = nil,
+        conversation: (any ConversationModel)? = nil,
         baseCurrency: Currency = .uzs,
         entries: @escaping () -> [LedgerEntry],
         onCommit: @escaping (LedgerEntry) -> Void
     ) {
         self.parser = parser
         self.interpreter = interpreter
+        self.conversation = conversation
         self.baseCurrency = baseCurrency
         self.entries = entries
         self.onCommit = onCommit
@@ -224,10 +229,24 @@ public struct AssistantView: View {
         isWorking = true
         defer { isWorking = false }
 
-        // A question is answered from the ledger; anything else is treated as something to log. The
-        // parser decides which, and the model is only consulted for the logging path.
+        // Three paths, tried in order of how certain we can be.
+        //
+        // A confident transaction is logged. A question about the user's own spending is answered by
+        // arithmetic over their entries and never by the model — a fabricated total is the one failure
+        // that would destroy trust in the whole app. Everything else is a conversation, which is the
+        // only path where the model's own words reach the user.
         let outcome = parser.parse(text)
-        if case .notATransaction = outcome, let query = parser.parseQuery(text) {
+
+        if case .transaction(let parsed) = outcome,
+            let entry = parsed.makeTransaction(
+                baseCurrency: baseCurrency, now: Date(), source: .text, rawInput: text
+            )
+        {
+            log(entry)
+            return
+        }
+
+        if let query = parser.parseQuery(text) {
             let answer = SpendingAnswerer(baseCurrency: baseCurrency)
                 .answer(query, entries: entries())
             Haptics.shared.parsed()
@@ -239,30 +258,51 @@ public struct AssistantView: View {
             return
         }
 
-        // Consult the model only for the logging path, and fall back to the parser's own reading.
-        var refined = outcome
-        if let interpreter, let better = try? await interpreter.interpret(text) {
-            refined = better
-        }
-
-        guard
-            let parsed = refined.parsed,
+        // Amount-shaped but uncertain: let the model settle it before falling through to chat.
+        if case .needsConfirmation = outcome, let interpreter,
+            let refined = try? await interpreter.interpret(text),
+            case .transaction(let parsed) = refined,
             let entry = parsed.makeTransaction(
                 baseCurrency: baseCurrency, now: Date(), source: .text, rawInput: text
             )
-        else {
-            Haptics.shared.needsAttention()
+        {
+            log(entry)
+            return
+        }
+
+        await converse(about: text)
+    }
+
+    /// Free conversation — the only path where the model speaks in its own words.
+    private func converse(about text: String) async {
+        guard let conversation, await conversation.isReady else {
             withAnimation(Pulse.Motion.snap) {
                 messages.append(
                     AssistantMessage(
                         isFromUser: false,
-                        text: "I didn't catch an amount. Try \"obedga 45 ming\" or \"такси 25 тысяч\"."
+                        text: "I can log spending and answer questions about it. "
+                            + "Try \"lunch 45k\" or \"how much did I spend this month?\""
                     )
                 )
             }
             return
         }
 
+        let history = messages.suffix(8).map { ChatTurn(isUser: $0.isFromUser, text: $0.text) }
+        let reply = ((try? await conversation.reply(to: history)) ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        withAnimation(Pulse.Motion.snap) {
+            messages.append(
+                AssistantMessage(
+                    isFromUser: false,
+                    text: reply.isEmpty ? "Sorry — I lost that one. Say it again?" : reply
+                )
+            )
+        }
+    }
+
+    private func log(_ entry: LedgerEntry) {
         onCommit(entry)
         let weight = Pulse.Weight(
             amountMinorUnits: Int64(clamping: entry.baseAmount.minorUnits.magnitude),

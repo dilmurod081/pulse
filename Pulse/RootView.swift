@@ -82,6 +82,7 @@ struct RootView: View {
                     AssistantView(
                         parser: parser,
                         interpreter: interpreter,
+                        conversation: model,
                         baseCurrency: ledger.baseCurrency,
                         entries: { ledger.entries },
                         onCommit: { ledger.add($0) }
