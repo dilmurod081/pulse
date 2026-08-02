@@ -39,7 +39,7 @@ let package = Package(
         // Design system, animations, haptics, and the screens.
         .target(
             name: "PulseUI",
-            dependencies: ["PulseCore", "PulseParse"],
+            dependencies: ["PulseCore", "PulseParse", "PulseAI"],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
 

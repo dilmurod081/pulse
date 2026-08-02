@@ -1,26 +1,37 @@
+import PulseAI
 import PulseCore
 import PulseParse
 import PulseUI
 import SwiftUI
 
-/// The app's ledger, held in memory for now.
+/// The app's ledger.
 ///
-/// Durable storage lands with the persistence milestone. Keeping it behind this small observable type
-/// means the screens never learn where entries come from, so swapping in a real store is a change to
-/// one file rather than to every view.
+/// Holds the entries in memory for the views to read, and writes every change straight through to
+/// disk. Keeping the store behind this type means no screen learns where entries come from — and the
+/// in-memory copy means the feed never waits on a fetch to redraw.
 @MainActor
 @Observable
 final class Ledger {
     private(set) var entries: [LedgerEntry] = []
 
     let baseCurrency: Currency = .uzs
+    private let store: LedgerStore
+
+    init(store: LedgerStore = LedgerStore()) {
+        self.store = store
+        entries = store.allEntries()
+    }
 
     func add(_ entry: LedgerEntry) {
         entries.insert(entry, at: 0)
+        // Saved immediately: an app that loses the entry you just made is worse than one that never
+        // had it, and the volumes here make batching pointless.
+        store.insert(entry)
     }
 
     func delete(_ entry: LedgerEntry) {
         entries.removeAll { $0.id == entry.id }
+        store.delete(id: entry.id)
     }
 
     /// The user's typical outlay, which sets the scale everything else is felt against.
@@ -51,7 +62,18 @@ struct RootView: View {
     @State private var isAdding = false
 
     /// Built once: merging four lexicons is cheap but not free, and the parser is used per keystroke.
-    private let parser = ExpenseParser(lexicon: Lexicon.bundled)
+    private let parser: ExpenseParser
+
+    /// The parser plus the on-device model. The model is consulted only where the parser is unsure,
+    /// which measured on held-out data is worth about 8 points of accuracy.
+    private let interpreter: LayeredInterpreter
+    private let model = MLXExpenseModel()
+
+    init() {
+        let parser = ExpenseParser(lexicon: Lexicon.bundled)
+        self.parser = parser
+        self.interpreter = LayeredInterpreter(parser: parser, model: model)
+    }
 
     var body: some View {
         NavigationStack {
@@ -75,6 +97,7 @@ struct RootView: View {
                 QuickAddView(
                     parser: parser,
                     baseCurrency: ledger.baseCurrency,
+                    interpreter: interpreter,
                     typicalSpend: ledger.typicalSpend
                 ) { entry in
                     ledger.add(entry)
@@ -83,6 +106,9 @@ struct RootView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
+            // Load the weights while the user is reading their feed, so the wait never lands on
+            // someone mid-sentence waiting for a parse.
+            .task { await model.warmUp() }
         }
     }
 

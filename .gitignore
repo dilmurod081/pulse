@@ -43,3 +43,6 @@ ml/data/generated/
 # Secrets
 *.env
 .env.local
+
+# The on-device model is 331 MB and reproducible from ml/scripts/export_model.sh.
+Pulse/Resources/PulseModel/

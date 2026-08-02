@@ -1,3 +1,4 @@
+import PulseAI
 import PulseCore
 import PulseParse
 import SwiftUI
@@ -18,22 +19,82 @@ public final class QuickAddModel {
         didSet { reparse() }
     }
 
+    /// True while the model is being consulted. Surfaced so the UI can show that thinking is
+    /// happening rather than appearing to freeze.
+    public private(set) var isConsultingModel = false
+
     private let parser: ExpenseParser
     private let baseCurrency: Currency
+    private let interpreter: LayeredInterpreter?
+    private var escalation: Task<Void, Never>?
 
-    public init(parser: ExpenseParser, baseCurrency: Currency = .uzs) {
+    public init(
+        parser: ExpenseParser,
+        baseCurrency: Currency = .uzs,
+        interpreter: LayeredInterpreter? = nil
+    ) {
         self.parser = parser
         self.baseCurrency = baseCurrency
+        self.interpreter = interpreter
     }
 
     private func reparse() {
+        escalation?.cancel()
+
         guard !text.trimmingCharacters(in: .whitespaces).isEmpty else {
             reading = nil
             outcome = .empty
+            isConsultingModel = false
             return
         }
-        reading = parser.analyze(text)
+
+        // The deterministic pass runs on every keystroke — it costs microseconds and it is what makes
+        // the app feel like it is reading along with you.
+        let analysis = parser.analyze(text)
+        reading = analysis
         outcome = parser.parse(text)
+
+        scheduleEscalation(for: analysis)
+    }
+
+    /// Ask the model, but only once typing has settled and only when the parser is unsure.
+    ///
+    /// Debounced because inference costs ~600 ms and a keystroke invalidates it anyway; skipped
+    /// entirely when the parser already has a confident, complete reading, which is most of the time.
+    private func scheduleEscalation(for analysis: ExpenseParser.Reading) {
+        guard let interpreter else { return }
+        guard !(analysis.parsed.isComplete && analysis.parsed.confidence >= 0.75) else {
+            isConsultingModel = false
+            return
+        }
+
+        let snapshot = text
+        escalation = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(450))
+            guard !Task.isCancelled else { return }
+
+            await MainActor.run { self?.isConsultingModel = true }
+            let refined = try? await interpreter.interpret(snapshot)
+            guard !Task.isCancelled else { return }
+
+            await MainActor.run {
+                guard let self, self.text == snapshot else { return }
+                self.isConsultingModel = false
+                // Only accept the refinement if it actually adds something. A model answer that is
+                // no better than the parser's should not make the UI flicker.
+                if let refined, refined.parsed != nil || self.reading?.parsed.isComplete == false {
+                    self.outcome = refined
+                    if let parsed = refined.parsed {
+                        self.reading = self.reading.map {
+                            ExpenseParser.Reading(
+                                parsed: parsed, evidence: $0.evidence,
+                                tokens: $0.tokens, normalized: $0.normalized
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// The amount to show, falling back to zero so the display never disappears mid-typing.
@@ -113,10 +174,15 @@ public struct QuickAddView: View {
     public init(
         parser: ExpenseParser,
         baseCurrency: Currency = .uzs,
+        interpreter: LayeredInterpreter? = nil,
         typicalSpend: Money,
         onCommit: @escaping (LedgerEntry) -> Void
     ) {
-        _model = State(wrappedValue: QuickAddModel(parser: parser, baseCurrency: baseCurrency))
+        _model = State(
+            wrappedValue: QuickAddModel(
+                parser: parser, baseCurrency: baseCurrency, interpreter: interpreter
+            )
+        )
         self.typicalSpend = typicalSpend
         self.onCommit = onCommit
     }
@@ -169,12 +235,22 @@ public struct QuickAddView: View {
         .animation(Pulse.Motion.snap, value: model.merchant)
         .frame(minHeight: 34)
 
-        if let prompt = model.prompt {
-            Text(prompt)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .transition(.opacity)
+        HStack(spacing: 6) {
+            if model.isConsultingModel {
+                // Shown rather than hidden: a 600 ms pause with no explanation reads as a freeze,
+                // and "thinking" is the honest description of what is happening.
+                ProgressView().controlSize(.mini)
+                Text("Thinking…")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else if let prompt = model.prompt {
+                Text(prompt)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
+        .animation(Pulse.Motion.snap, value: model.isConsultingModel)
+        .frame(minHeight: 22)
     }
 
     private var inputField: some View {

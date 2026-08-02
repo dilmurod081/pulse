@@ -180,7 +180,7 @@ public actor LayeredInterpreter: TransactionInterpreter {
     /// Small models pad their output — a stray sentence, a code fence, a thinking block. Salvaging the
     /// object beats discarding an otherwise good parse, so this scans for brace balance rather than
     /// requiring the whole string to be JSON.
-    static func extractJSON(from text: String) -> String? {
+    public static func extractJSON(from text: String) -> String? {
         guard let start = text.firstIndex(of: "{") else { return nil }
         var depth = 0
         var inString = false

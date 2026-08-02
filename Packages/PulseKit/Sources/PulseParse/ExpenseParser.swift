@@ -218,6 +218,18 @@ public struct ExpenseParser: Sendable {
         public let tokens: [String]
         public let normalized: TextNormalizer.Normalized
 
+        public init(
+            parsed: ParsedTransaction,
+            evidence: Evidence,
+            tokens: [String],
+            normalized: TextNormalizer.Normalized
+        ) {
+            self.parsed = parsed
+            self.evidence = evidence
+            self.tokens = tokens
+            self.normalized = normalized
+        }
+
         var rejectionReason: ParseOutcome.NonTransactionReason {
             if evidence.isQuestion { return .question }
             if evidence.futureIntent { return .command }
