@@ -32,8 +32,9 @@ when the model is unsure.
    (`ming`/`минг`/`тыс`/`k`), compound numerals (`двадцать пять тысяч` → 25 000), fractional coefficients
    (`yarim million` → 500 000), currencies, relative dates, merchants, and categories. Microseconds, no
    model, fully offline.
-3. **Fine-tuned on-device LLM** *(in progress)* — a small multilingual model LoRA-tuned locally with MLX,
-   handling the long tail the grammar can't.
+3. **Fine-tuned on-device LLM** — Qwen3-0.6B, LoRA-tuned locally with MLX on a mix of the gold corpus
+   and ~8 000 generated examples, handling the semantic long tail the grammar can't. Consulted only
+   when the parser is unsure.
 
 Every layer emits the same `ParsedTransaction` with a confidence score. High confidence saves directly;
 middling confidence pre-fills a confirmation; low confidence is refused outright — a question like
@@ -41,19 +42,34 @@ middling confidence pre-fills a confirmation; low confidence is refused outright
 
 ### Current accuracy
 
-The deterministic layer alone, measured against 682 hand-authored gold utterances
-(`swift test --filter CorpusEvaluation`):
+Both layers measured on the **same 372 held-out gold utterances**, which the model never trains on:
 
-| Field | Accuracy |
-|---|---|
-| Amount | 95% |
-| Income vs expense | 98% |
-| Date | 92% |
-| Currency | 92% |
-| Category | 88% |
-| Rejects non-transactions | 75% |
+| Field | Deterministic parser | Fine-tuned 0.6B |
+|---|---|---|
+| Income vs expense | **98%** | 94% |
+| Amount | **95%** | 87% |
+| Currency | **95%** | 89% |
+| Date | **96%** | 94% |
+| Category | **89%** | 77% |
+| Rejects non-transactions | 75% | **88%** |
 
-By difficulty: easy 96%, medium 88%, hard 71%.
+The parser wins nearly everywhere, which is why it runs first. The model earns its place through
+*complementarity* rather than raw accuracy:
+
+```
+parser alone           290/346  (84%)
+best possible pairing  317/346  (92%)   ← the model adds +8 points
+model rescues           27 rows
+model would break       76 rows if trusted blindly
+```
+
+What it rescues is the semantic long tail a keyword parser structurally cannot reach — `bought flowers
+for wife 120k` is a **gift**, not **family**; `grandma gave me 300k` is income; `цветы жене 150 тыщ`
+likewise. That gap is exactly what the layered design exists to close, and why reconciliation is
+conservative: the model may fill gaps and raise confidence, but it may not overwrite an amount the
+parser was sure about.
+
+Exported for the phone: **331 MB** at 4-bit, **0.44 GB peak memory**, ~280 tok/s on an M5.
 
 ## Repository layout
 
@@ -104,9 +120,26 @@ Gold-data integrity:
 python3 ml/scripts/validate_data.py
 ```
 
+## Training the model
+
+```sh
+python3 -m venv ml/.venv && ml/.venv/bin/pip install mlx-lm
+python3 ml/scripts/generate_training_data.py          # gold split + synthetic, seeded
+ml/.venv/bin/python -m mlx_lm lora --model mlx-community/Qwen3-0.6B-bf16 \
+    --train --data ml/data/generated --fine-tune-type lora --num-layers 24 \
+    --batch-size 8 --iters 3000 --max-seq-length 256 --learning-rate 2e-4 \
+    --mask-prompt --adapter-path ml/out/qwen3-0.6b-lora
+ml/.venv/bin/python ml/scripts/evaluate_model.py --adapter ml/out/qwen3-0.6b-lora
+ml/scripts/export_model.sh                            # fuse + quantize to 4-bit
+```
+
+About 25 minutes on an M5 at 5.4 GB peak. The gold corpus is split 65/35: the training share teaches
+real phrasing, the held-out share is the benchmark and is never trained on.
+
 ## Status
 
-Working: money model, ledger, text normalization, deterministic uz/ru/en parser, app builds and signs
-for device.
+Working: money model, ledger, text normalization, deterministic uz/ru/en parser, fine-tuned on-device
+model with its evaluation and export pipeline, the design system and haptics, quick-add with live
+parsing, the spending feed. App builds and signs for device.
 
-In progress: on-device LLM fine-tuning, the animation system, voice input.
+Next: MLX Swift inference on the phone, persistence, voice input.

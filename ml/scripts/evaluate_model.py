@@ -87,6 +87,10 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0, help="evaluate only the first N rows")
     parser.add_argument("--max-tokens", type=int, default=160)
     parser.add_argument("--show", type=int, default=15, help="how many failures to print")
+    parser.add_argument(
+        "--dump", default=None,
+        help="write per-row predictions here so the Swift side can measure complementarity",
+    )
     args = parser.parse_args()
 
     from mlx_lm import generate, load
@@ -100,6 +104,7 @@ def main() -> int:
     if args.limit:
         rows = rows[: args.limit]
 
+    predictions: list[dict] = []
     fields = ["kind", "amount", "currency", "category", "date"]
     correct = Counter()
     attempted = Counter()
@@ -132,6 +137,7 @@ def main() -> int:
         latencies.append(time.perf_counter() - started)
 
         got = extract_json(out)
+        predictions.append({"text": row["text"], "predicted": got})
         if got is None:
             malformed += 1
             if len(failures) < args.show:
@@ -182,6 +188,11 @@ def main() -> int:
         latencies.sort()
         print(f"│  latency  median {latencies[len(latencies)//2]*1000:.0f} ms  "
               f"p90 {latencies[int(len(latencies)*0.9)]*1000:.0f} ms  (on this Mac, not the phone)")
+    if args.dump:
+        pathlib.Path(args.dump).write_text(
+            "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in predictions), encoding="utf-8"
+        )
+        print(f"│  wrote {len(predictions)} predictions to {args.dump}")
     print("└─ sample failures")
     print("\n".join(failures) if failures else "  (none)")
     return 0

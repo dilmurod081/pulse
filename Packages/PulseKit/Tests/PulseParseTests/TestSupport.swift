@@ -68,6 +68,24 @@ enum TestData {
         }
     }()
 
+    /// Model predictions dumped by `ml/scripts/evaluate_model.py --dump`, keyed by utterance.
+    static let modelPredictions: [String: ParsedTransaction?] = {
+        let url = repoRoot.appending(path: "ml/out/model_predictions.jsonl")
+        guard let text = try? String(contentsOf: url, encoding: .utf8) else { return [:] }
+
+        struct Row: Decodable {
+            let text: String
+            let predicted: ParsedTransaction?
+        }
+        let decoder = JSONDecoder()
+        var out: [String: ParsedTransaction?] = [:]
+        for line in text.split(separator: "\n") {
+            guard let row = try? decoder.decode(Row.self, from: Data(line.utf8)) else { continue }
+            out[row.text] = row.predicted
+        }
+        return out
+    }()
+
     /// Every corpus line across all languages.
     static let corpus: [CorpusCase] = {
         guard let files = try? FileManager.default.contentsOfDirectory(
