@@ -140,6 +140,15 @@ public final class VoiceInput {
 
                 let input = audioEngine.inputNode
                 let format = input.outputFormat(forBus: 0)
+
+                // installTap traps — it does not throw — when handed a format with no sample rate or
+                // no channels, which is exactly what an inactive or hijacked audio session yields.
+                // Checking first turns a crash into a message.
+                guard format.sampleRate > 0, format.channelCount > 0 else {
+                    state = .failed("Microphone unavailable")
+                    return
+                }
+
                 input.removeTap(onBus: 0)
                 input.installTap(onBus: 0, bufferSize: 1_024, format: format) { [weak self] buffer, _ in
                     request.append(buffer)
@@ -216,13 +225,21 @@ public final class VoiceInput {
             return max(0.06, scaled)
         }
 
-        private func requestPermissions() async -> Bool {
-            let speech = await withCheckedContinuation { continuation in
+        /// Ask for microphone and speech permission.
+        ///
+        /// **`nonisolated` is load-bearing.** Both of these APIs invoke their completion handler on an
+        /// arbitrary background queue. Inside a `@MainActor` type the closure would inherit main-actor
+        /// isolation, and Swift 6 emits a runtime isolation assertion that fails there — trapping the
+        /// process outright rather than throwing something catchable. Detaching the function from the
+        /// actor is what makes the callback legal; the `await` hops back to the main actor afterwards.
+        private nonisolated func requestPermissions() async -> Bool {
+            let speech = await withCheckedContinuation {
+                (continuation: CheckedContinuation<SFSpeechRecognizerAuthorizationStatus, Never>) in
                 SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
             }
             guard speech == .authorized else { return false }
 
-            return await withCheckedContinuation { continuation in
+            return await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
                 AVAudioApplication.requestRecordPermission { continuation.resume(returning: $0) }
             }
         }
