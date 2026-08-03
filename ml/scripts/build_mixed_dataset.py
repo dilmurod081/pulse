@@ -129,15 +129,16 @@ def main() -> int:
     # duplicating the other — repeating a small chat set would just teach those exact replies verbatim.
     share = min(max(args.chat_share, 0.05), 0.8)
     target_extraction = min(len(extraction), int(len(chat) * (1 - share) / share))
-    if target_extraction < len(extraction) * 0.25:
-        # Too little chat data to hold the ratio without throwing away most of the extraction set;
-        # keep the extraction data and accept a lower chat share, but say so.
-        target_extraction = len(extraction)
-        print(
-            f"warning: only {len(chat)} conversations available — chat share will be "
-            f"{len(chat) / (len(chat) + target_extraction):.0%}, below the requested {share:.0%}",
-            file=sys.stderr,
-        )
+
+    # The requested ratio is honoured even when it means discarding most of the extraction set, which
+    # it usually does. That is the right trade: extraction is a narrow, highly patterned task that
+    # saturates after a couple of thousand examples, whereas refusing to invent a figure has to
+    # overcome a strong base-model tendency — measured at 4/8 fabrications before training. Weighting
+    # the mix toward conversation is what buys that.
+    dropped = len(extraction) - target_extraction
+    if dropped > 0:
+        print(f"  holding {share:.0%} chat by using {target_extraction} of {len(extraction)} "
+              f"extraction rows ({dropped} unused)")
     extraction = extraction[:target_extraction]
 
     combined = chat + extraction
